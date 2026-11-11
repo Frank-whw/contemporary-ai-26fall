@@ -1,0 +1,252 @@
+{
+  "mode": "full",
+  "selection_rule": "三个配置在测试前固定；各自取验证准确率最高的 checkpoint；三个测试结果都报告。",
+  "versions": {
+    "python": "3.12.13",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "seed": 42,
+  "split": {
+    "train": 45000,
+    "validation": 5000,
+    "validation_per_class": 500
+  },
+  "preprocessing": {
+    "train_crop": {
+      "size": 32,
+      "padding": 4
+    },
+    "train_horizontal_flip_probability": 0.5,
+    "scratch": {
+      "input_size": 32,
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dropout": 0.3
+    },
+    "resnet": {
+      "input_size": 224,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "weights": "IMAGENET1K_V1"
+    }
+  },
+  "loss": "CrossEntropyLoss",
+  "optimizer": "SGD",
+  "scheduler": "CosineAnnealingLR",
+  "weight_decay_on": "trainable parameters with ndim == 2",
+  "configurations": {
+    "scratch": {
+      "best": {
+        "epoch": 36,
+        "train_loss": 0.05645992296006944,
+        "train_accuracy": 0.9818888888888889,
+        "val_loss": 0.3125806884765625,
+        "val_accuracy": 0.9116,
+        "head_lr": 0.0038060233744356626,
+        "backbone_lr": null,
+        "seconds": 23.00674766697921
+      },
+      "last": {
+        "epoch": 40,
+        "train_loss": 0.055307633463541665,
+        "train_accuracy": 0.9824888888888889,
+        "val_loss": 0.314023779296875,
+        "val_accuracy": 0.9092,
+        "head_lr": 0.0001541333133436018,
+        "backbone_lr": null,
+        "seconds": 23.852067083120346
+      },
+      "epochs_completed": 40,
+      "stop": "budget",
+      "config": {
+        "lr": 0.1,
+        "weight_decay": 0.0005,
+        "epochs": 40,
+        "patience": 8,
+        "backbone_lr": null,
+        "batch_size": 128,
+        "momentum": 0.9,
+        "min_delta": 0.001,
+        "lr_used": 0.1,
+        "batch_size_used": 128,
+        "workers": 2
+      },
+      "device": "mps",
+      "seconds": 922.5440107921604,
+      "retries": [],
+      "evaluation": {
+        "samples": 10000,
+        "accuracy": 0.9095,
+        "per_class_recall": {
+          "飞机": 0.915,
+          "汽车": 0.967,
+          "鸟": 0.879,
+          "猫": 0.795,
+          "鹿": 0.925,
+          "狗": 0.865,
+          "蛙": 0.925,
+          "马": 0.918,
+          "船": 0.961,
+          "卡车": 0.945
+        }
+      }
+    },
+    "resnet_head": {
+      "best": {
+        "epoch": 12,
+        "train_loss": 0.43784713541666664,
+        "train_accuracy": 0.8534666666666667,
+        "val_loss": 0.410876513671875,
+        "val_accuracy": 0.8542,
+        "head_lr": 0.00016543469682057103,
+        "backbone_lr": null,
+        "seconds": 121.0423307500314
+      },
+      "last": {
+        "epoch": 15,
+        "train_loss": 0.4358370659722222,
+        "train_accuracy": 0.8536,
+        "val_loss": 0.410140771484375,
+        "val_accuracy": 0.854,
+        "head_lr": 1.0926199633097156e-05,
+        "backbone_lr": null,
+        "seconds": 149.59227937506512
+      },
+      "epochs_completed": 15,
+      "stop": "budget",
+      "config": {
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "epochs": 15,
+        "patience": 4,
+        "backbone_lr": null,
+        "batch_size": 128,
+        "momentum": 0.9,
+        "min_delta": 0.001,
+        "lr_used": 0.001,
+        "batch_size_used": 128,
+        "workers": 2
+      },
+      "device": "mps",
+      "seconds": 1944.312808666844,
+      "retries": [],
+      "evaluation": {
+        "samples": 10000,
+        "accuracy": 0.8474,
+        "per_class_recall": {
+          "飞机": 0.84,
+          "汽车": 0.927,
+          "鸟": 0.786,
+          "猫": 0.696,
+          "鹿": 0.772,
+          "狗": 0.849,
+          "蛙": 0.917,
+          "马": 0.857,
+          "船": 0.914,
+          "卡车": 0.916
+        }
+      }
+    },
+    "resnet_full": {
+      "best": {
+        "epoch": 13,
+        "train_loss": 0.23194047309027777,
+        "train_accuracy": 0.9210888888888888,
+        "val_loss": 0.2097139404296875,
+        "val_accuracy": 0.9326,
+        "head_lr": 9.549150281252634e-05,
+        "backbone_lr": 9.549150281252635e-06,
+        "seconds": 1308.0895242830738
+      },
+      "last": {
+        "epoch": 15,
+        "train_loss": 0.22911805555555556,
+        "train_accuracy": 0.9223777777777777,
+        "val_loss": 0.209287646484375,
+        "val_accuracy": 0.9312,
+        "head_lr": 1.092619963309716e-05,
+        "backbone_lr": 1.092619963309716e-06,
+        "seconds": 1330.1092362771742
+      },
+      "epochs_completed": 15,
+      "stop": "budget",
+      "config": {
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "epochs": 15,
+        "patience": 4,
+        "backbone_lr": 0.0001,
+        "batch_size": 128,
+        "momentum": 0.9,
+        "min_delta": 0.001,
+        "lr_used": 0.001,
+        "batch_size_used": 128,
+        "workers": 2
+      },
+      "device": "cpu",
+      "seconds": 19593.949294126593,
+      "retries": [],
+      "evaluation": {
+        "samples": 10000,
+        "accuracy": 0.92,
+        "per_class_recall": {
+          "飞机": 0.917,
+          "汽车": 0.949,
+          "鸟": 0.913,
+          "猫": 0.803,
+          "鹿": 0.92,
+          "狗": 0.895,
+          "蛙": 0.952,
+          "马": 0.937,
+          "船": 0.966,
+          "卡车": 0.948
+        }
+      }
+    }
+  },
+  "evaluation_split": "official CIFAR-10 test split",
+  "cloud_execution": {
+    "platform": "Linux-5.10.25-nvidia-gpu-x86_64-with-glibc2.39",
+    "machine": "cpu-yicloud",
+    "device": "cpu",
+    "torch_threads": 7,
+    "trained_configurations": [
+      "resnet_full"
+    ],
+    "evaluated_configurations": [
+      "scratch",
+      "resnet_head",
+      "resnet_full"
+    ],
+    "versions": {
+      "python": "3.12.3",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "numpy": "2.5.3",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2"
+    },
+    "resnet_full_restarted_from_pretrained_weights": true
+  }
+}
