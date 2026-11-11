@@ -9,4 +9,12 @@
 - Python ≥ 3.12（`.python-version` 为 3.12）
 - [uv](https://docs.astral.sh/uv/)
 - 本次锁定：scikit-learn 1.9.1、numpy 2.5.3、scipy 1.18.1、pandas 3.0.5、matplotlib 3.11.2
-- 本机：macOS arm64，只用 CPU
+- 本机：macOS arm64（实验一、二使用 CPU，实验三优先使用 MPS）
+
+## 实验
+
+| 目录 | 内容 | 入口 |
+|---|---|---|
+| [data-Project1/](data-Project1/README.md) | 实验一：10 类新闻文本分类 | `cd data-Project1 && uv run python main.py` |
+| [Lab2/](Lab2/README.md) | 实验二：搜索算法（A*、Minimax、Alpha-Beta） | `cd Lab2 && uv run python run.py --all` |
+| [Lab3/](Lab3/README.md) | 实验三：CIFAR-10 图像分类 | `cd Lab3 && uv run python run.py --all` |
