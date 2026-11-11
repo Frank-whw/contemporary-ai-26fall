@@ -27,3 +27,11 @@ htmlcov/
 *.pkl
 *.joblib
 *.onnx
+
+# Lab 3 本地数据、权重和运行缓存
+*.pt
+*.pth
+/Lab3/data/
+/Lab3/outputs/quick/
+/Lab3/outputs/.run.lock
+/Lab3/**/*.tmp
