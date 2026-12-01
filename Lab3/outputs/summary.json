@@ -248,5 +248,238 @@
       "matplotlib": "3.11.2"
     },
     "resnet_full_restarted_from_pretrained_weights": true
+  },
+  "supplementary": {
+    "selection_rule": "事后补充：resnet32_pretrained 与 resnet32_scratch 在看到三个主配置的测试结果后确定；resnet32_pretrained_lr0.01 依据 resnet32_pretrained 的验证曲线追加，当时前两组的测试结果已知。各组仍取验证准确率最高的 checkpoint，官方测试集各评一次，不替换主结果。",
+    "input_size": 32,
+    "stem": "conv1 stride 1, maxpool removed",
+    "weight_decay_on": "trainable parameters with ndim == 2 or ndim == 4",
+    "configurations": {
+      "resnet32_pretrained": {
+        "best": {
+          "epoch": 37,
+          "train_loss": 0.0626897732204861,
+          "train_accuracy": 0.9788,
+          "val_loss": 0.3576791015625,
+          "val_accuracy": 0.8994,
+          "head_lr": 0.002447174185242323,
+          "backbone_lr": null,
+          "seconds": 108.2640491660568
+        },
+        "last": {
+          "epoch": 40,
+          "train_loss": 0.05324372829861111,
+          "train_accuracy": 0.9819555555555556,
+          "val_loss": 0.3571707275390625,
+          "val_accuracy": 0.898,
+          "head_lr": 0.0001541333133436018,
+          "backbone_lr": null,
+          "seconds": 103.27407387498533
+        },
+        "epochs_completed": 40,
+        "stop": "budget",
+        "config": {
+          "lr": 0.1,
+          "weight_decay": 0.0005,
+          "epochs": 40,
+          "patience": 8,
+          "backbone_lr": null,
+          "batch_size": 128,
+          "decay_conv": true,
+          "momentum": 0.9,
+          "min_delta": 0.001,
+          "lr_used": 0.1,
+          "batch_size_used": 128,
+          "workers": 2
+        },
+        "device": "mps",
+        "seconds": 4413.866244916979,
+        "retries": [],
+        "evaluation": {
+          "samples": 10000,
+          "accuracy": 0.9012,
+          "per_class_recall": {
+            "飞机": 0.915,
+            "汽车": 0.945,
+            "鸟": 0.876,
+            "猫": 0.793,
+            "鹿": 0.899,
+            "狗": 0.823,
+            "蛙": 0.941,
+            "马": 0.916,
+            "船": 0.965,
+            "卡车": 0.939
+          }
+        }
+      },
+      "resnet32_scratch": {
+        "best": {
+          "epoch": 40,
+          "train_loss": 0.011747747124565971,
+          "train_accuracy": 0.9967555555555555,
+          "val_loss": 0.268377001953125,
+          "val_accuracy": 0.9332,
+          "head_lr": 0.0001541333133436018,
+          "backbone_lr": null,
+          "seconds": 108.187696375011
+        },
+        "last": {
+          "epoch": 40,
+          "train_loss": 0.011747747124565971,
+          "train_accuracy": 0.9967555555555555,
+          "val_loss": 0.268377001953125,
+          "val_accuracy": 0.9332,
+          "head_lr": 0.0001541333133436018,
+          "backbone_lr": null,
+          "seconds": 108.187696375011
+        },
+        "epochs_completed": 40,
+        "stop": "budget",
+        "config": {
+          "lr": 0.1,
+          "weight_decay": 0.0005,
+          "epochs": 40,
+          "patience": 8,
+          "backbone_lr": null,
+          "batch_size": 128,
+          "decay_conv": true,
+          "momentum": 0.9,
+          "min_delta": 0.001,
+          "lr_used": 0.1,
+          "batch_size_used": 128,
+          "workers": 2
+        },
+        "device": "mps",
+        "seconds": 3653.8504151250236,
+        "retries": [],
+        "evaluation": {
+          "samples": 10000,
+          "accuracy": 0.9301,
+          "per_class_recall": {
+            "飞机": 0.948,
+            "汽车": 0.974,
+            "鸟": 0.904,
+            "猫": 0.845,
+            "鹿": 0.939,
+            "狗": 0.885,
+            "蛙": 0.942,
+            "马": 0.944,
+            "船": 0.96,
+            "卡车": 0.96
+          }
+        }
+      },
+      "resnet32_pretrained_lr0.01": {
+        "best": {
+          "epoch": 28,
+          "train_loss": 0.003372757636176215,
+          "train_accuracy": 0.9992,
+          "val_loss": 0.157641259765625,
+          "val_accuracy": 0.9636,
+          "head_lr": 0.002387507176420256,
+          "backbone_lr": null,
+          "seconds": 108.73491487500723
+        },
+        "last": {
+          "epoch": 36,
+          "train_loss": 0.001728507317437066,
+          "train_accuracy": 0.9997111111111111,
+          "val_loss": 0.15791221923828125,
+          "val_accuracy": 0.9628,
+          "head_lr": 0.0003806023374435663,
+          "backbone_lr": null,
+          "seconds": 137.39562904200284
+        },
+        "epochs_completed": 36,
+        "stop": "early_stop",
+        "config": {
+          "lr": 0.01,
+          "weight_decay": 0.0005,
+          "epochs": 40,
+          "patience": 8,
+          "backbone_lr": null,
+          "batch_size": 128,
+          "decay_conv": true,
+          "momentum": 0.9,
+          "min_delta": 0.001,
+          "lr_used": 0.01,
+          "batch_size_used": 128,
+          "workers": 2
+        },
+        "device": "mps",
+        "seconds": 4053.6875301669934,
+        "retries": [],
+        "evaluation": {
+          "samples": 10000,
+          "accuracy": 0.9523,
+          "per_class_recall": {
+            "飞机": 0.975,
+            "汽车": 0.98,
+            "鸟": 0.941,
+            "猫": 0.881,
+            "鹿": 0.958,
+            "狗": 0.922,
+            "蛙": 0.978,
+            "马": 0.957,
+            "船": 0.975,
+            "卡车": 0.956
+          }
+        }
+      }
+    }
+  },
+  "robustness": {
+    "conditions": {
+      "clean": null,
+      "dark_0.75": {
+        "brightness": 0.75,
+        "occlusion": 0
+      },
+      "dark_0.50": {
+        "brightness": 0.5,
+        "occlusion": 0
+      },
+      "occ_8": {
+        "brightness": 1.0,
+        "occlusion": 8
+      },
+      "occ_12": {
+        "brightness": 1.0,
+        "occlusion": 12
+      }
+    },
+    "occlusion": "centered square set to 0 in 0-255 pixel space, before resize/normalize",
+    "accuracy": {
+      "scratch/clean": 0.9095,
+      "scratch/dark_0.75": 0.8985,
+      "scratch/dark_0.50": 0.8418,
+      "scratch/occ_8": 0.741,
+      "scratch/occ_12": 0.5869,
+      "resnet_head/clean": 0.8474,
+      "resnet_head/dark_0.75": 0.8354,
+      "resnet_head/dark_0.50": 0.8038,
+      "resnet_head/occ_8": 0.6629,
+      "resnet_head/occ_12": 0.5572,
+      "resnet_full/clean": 0.92,
+      "resnet_full/dark_0.75": 0.9159,
+      "resnet_full/dark_0.50": 0.8928,
+      "resnet_full/occ_8": 0.7561,
+      "resnet_full/occ_12": 0.5725,
+      "resnet32_pretrained/clean": 0.9012,
+      "resnet32_pretrained/dark_0.75": 0.8896,
+      "resnet32_pretrained/dark_0.50": 0.8373,
+      "resnet32_pretrained/occ_8": 0.7758,
+      "resnet32_pretrained/occ_12": 0.5926,
+      "resnet32_scratch/clean": 0.9301,
+      "resnet32_scratch/dark_0.75": 0.9233,
+      "resnet32_scratch/dark_0.50": 0.8977,
+      "resnet32_scratch/occ_8": 0.8276,
+      "resnet32_scratch/occ_12": 0.6767,
+      "resnet32_pretrained_lr0.01/clean": 0.9523,
+      "resnet32_pretrained_lr0.01/dark_0.75": 0.9494,
+      "resnet32_pretrained_lr0.01/dark_0.50": 0.9343,
+      "resnet32_pretrained_lr0.01/occ_8": 0.836,
+      "resnet32_pretrained_lr0.01/occ_12": 0.6271
+    }
   }
 }
