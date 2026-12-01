@@ -1,4 +1,4 @@
-"""The scratch baseline and both ResNet18 transfer configurations."""
+"""The scratch baseline, both ResNet18 transfer configurations, and the 32×32 supplement."""
 
 from torch import nn
 from torchvision.models import ResNet18_Weights, resnet18
@@ -29,11 +29,20 @@ class ScratchCNN(nn.Module):
         return self.classifier(self.features(inputs))
 
 
+NATIVE_32 = ("resnet32_pretrained", "resnet32_scratch", "resnet32_pretrained_lr0.01")
+
+
 def build_model(name, *, pretrained):
     if name == "scratch":
         return ScratchCNN()
-    weights = ResNet18_Weights.IMAGENET1K_V1 if pretrained else None
+    weights = None
+    if pretrained and name != "resnet32_scratch":
+        weights = ResNet18_Weights.IMAGENET1K_V1
     model = resnet18(weights=weights)
+    if name in NATIVE_32:
+        # 32×32 输入经 stride-2 的 conv1 和 maxpool 后，layer1 只剩 8×8。
+        model.conv1.stride = (1, 1)
+        model.maxpool = nn.Identity()
     model.fc = nn.Linear(model.fc.in_features, 10)
     if name == "resnet_head":
         model.requires_grad_(False)

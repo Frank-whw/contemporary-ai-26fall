@@ -13,8 +13,9 @@ from torch import nn
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.data import image_transform, split_indices
-from src.models import build_model, set_training_mode
-from src.train import CONFIGS, make_optimizer
+from src.models import NATIVE_32, build_model, set_training_mode
+from src.robustness import Corruption
+from src.train import ALL_CONFIGS, CONFIGS, SUPPLEMENT, make_optimizer
 
 
 class Lab3Test(unittest.TestCase):
@@ -33,9 +34,9 @@ class Lab3Test(unittest.TestCase):
 
     def test_preprocessing_and_model_output_shapes(self):
         image = Image.fromarray(np.zeros((32, 32, 3), dtype=np.uint8))
-        for name in CONFIGS:
+        for name in ALL_CONFIGS:
             with self.subTest(name=name):
-                size = 32 if name == "scratch" else 224
+                size = 32 if name == "scratch" or name in NATIVE_32 else 224
                 sample = image_transform(name, training=False)(image)
                 self.assertEqual(sample.shape, (3, size, size))
                 self.assertEqual(image_transform(name, training=True)(image).shape, sample.shape)
@@ -75,6 +76,29 @@ class Lab3Test(unittest.TestCase):
                 self.assertEqual(group["lr"], rate)
                 self.assertEqual(group["weight_decay"],
                                  config.weight_decay if parameter.ndim == 2 else 0)
+
+    def test_native_resnet_keeps_resolution_and_decays_convolutions(self):
+        for name in SUPPLEMENT:
+            with self.subTest(name=name):
+                model = build_model(name, pretrained=False)
+                self.assertEqual(model.conv1.stride, (1, 1))
+                self.assertIsInstance(model.maxpool, nn.Identity)
+                features = model.layer1(model.relu(model.bn1(model.conv1(
+                    torch.randn(1, 3, 32, 32)))))
+                self.assertEqual(features.shape[-2:], (32, 32))
+                optimizer = make_optimizer(model, SUPPLEMENT[name], SUPPLEMENT[name].lr)
+                for group in optimizer.param_groups:
+                    for parameter in group["params"]:
+                        self.assertEqual(group["weight_decay"],
+                                         5e-4 if parameter.ndim in (2, 4) else 0)
+
+    def test_corruptions_darken_and_blank_the_center(self):
+        image = Image.fromarray(np.full((32, 32, 3), 200, dtype=np.uint8))
+        dark = np.asarray(Corruption(brightness=0.5)(image))
+        self.assertTrue(np.all(dark == 100))
+        occluded = np.asarray(Corruption(occlusion=12)(image))
+        self.assertTrue(np.all(occluded[10:22, 10:22] == 0))
+        self.assertEqual(int((occluded == 0).all(axis=2).sum()), 144)
 
 
 if __name__ == "__main__":

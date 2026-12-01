@@ -12,7 +12,7 @@ import numpy as np
 
 from .artifacts import atomic_path
 from .data import CLASSES
-from .train import CONFIGS
+from .train import CONFIGS, SUPPLEMENT
 
 plt.rcParams.update({
     "font.sans-serif": ["Arial Unicode MS", "Heiti TC", "PingFang SC",
@@ -65,17 +65,22 @@ def wrong_examples(dataset, predictions, confusions, name, destination):
 
 
 def plot_history(histories, metric, title, destination, *, scratch):
-    figure, axis = plt.subplots(figsize=(7.2, 4.3), layout="constrained")
     if scratch:
         rows = histories["scratch"]
         series = [("训练集", rows, f"train_{metric}"), ("验证集", rows, f"val_{metric}")]
     else:
         series = [(name, histories[name], f"val_{metric}") for name in CONFIGS if name != "scratch"]
+    plot_series(series, metric, title, destination)
+
+
+def plot_series(series, metric, title, destination):
+    figure, axis = plt.subplots(figsize=(7.2, 4.3), layout="constrained")
     scale = 100 if metric == "accuracy" else 1
-    for label, rows, field in series:
+    for label, rows, field, *color in series:
         axis.plot(
             [int(row["epoch"]) for row in rows], [float(row[field]) * scale for row in rows],
-            marker="o", markersize=3, label=label,
+            marker="o", markersize=3, label=label, color=color[0] if color else None,
+            linestyle="--" if field.startswith("train_") else "-",
         )
     axis.set_title(title)
     axis.set_xlabel("轮次")
@@ -121,3 +126,46 @@ def plot_all(outputs, figures):
         filename = f"wrong_examples_{name}.png"
         with atomic_path(figures / filename) as temporary:
             shutil.copyfile(outputs / filename, temporary)
+    if all((outputs / f"confusion_{name}.csv").is_file() for name in SUPPLEMENT):
+        plot_supplement(outputs, figures)
+    if (outputs / "robustness.csv").is_file():
+        plot_robustness(outputs / "robustness.csv", figures / "robustness.png")
+
+
+def plot_supplement(outputs, figures):
+    histories = {}
+    for name in SUPPLEMENT:
+        with (outputs / f"history_{name}.csv").open(encoding="utf-8", newline="") as stream:
+            histories[name] = list(csv.DictReader(stream))
+    for metric, label in (("loss", "损失"), ("accuracy", "准确率")):
+        series = [(f"{name} {split}", histories[name], f"{prefix}_{metric}", f"C{index}")
+                  for index, name in enumerate(SUPPLEMENT)
+                  for split, prefix in (("训练", "train"), ("验证", "val"))]
+        plot_series(series, metric, f"32×32 输入 ResNet18 · 训练与验证{label}",
+                    figures / f"resnet32_{metric}.png")
+    for name in SUPPLEMENT:
+        matrix = np.loadtxt(outputs / f"confusion_{name}.csv", delimiter=",", dtype=int)
+        plot_confusion(matrix, name, figures / f"confusion_{name}.png")
+
+
+def plot_robustness(source, destination):
+    with source.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    conditions = list(dict.fromkeys(row["condition"] for row in rows))
+    names = list(dict.fromkeys(row["config"] for row in rows))
+    accuracy = {(row["config"], row["condition"]): float(row["accuracy"]) * 100 for row in rows}
+    labels = {"clean": "原图", "dark_0.75": "亮度 ×0.75", "dark_0.50": "亮度 ×0.50",
+              "occ_8": "中心遮挡 8×8", "occ_12": "中心遮挡 12×12"}
+    figure, axis = plt.subplots(figsize=(8.4, 4.3), layout="constrained")
+    width = 0.8 / len(names)
+    for offset, name in enumerate(names):
+        positions = np.arange(len(conditions)) + (offset - (len(names) - 1) / 2) * width
+        axis.bar(positions, [accuracy[name, condition] for condition in conditions],
+                 width, label=name)
+    axis.set_xticks(range(len(conditions)), [labels.get(c, c) for c in conditions])
+    axis.set_ylabel("测试准确率（%）")
+    axis.set_ylim(0, 100)
+    axis.set_title("官方测试集上的亮度与遮挡扰动")
+    axis.grid(axis="y", alpha=0.25)
+    axis.legend(fontsize=8, ncols=len(names), loc="upper center", bbox_to_anchor=(0.5, -0.08))
+    save_figure(figure, destination)

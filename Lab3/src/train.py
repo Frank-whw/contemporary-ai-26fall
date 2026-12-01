@@ -27,6 +27,7 @@ class Config:
     patience: int
     backbone_lr: float | None = None
     batch_size: int = 128
+    decay_conv: bool = False
 
 
 CONFIGS = {
@@ -34,6 +35,12 @@ CONFIGS = {
     "resnet_head": Config(1e-3, 1e-4, 15, 4),
     "resnet_full": Config(1e-3, 1e-4, 15, 4, backbone_lr=1e-4),
 }
+SUPPLEMENT = {
+    "resnet32_pretrained": Config(0.1, 5e-4, 40, 8, decay_conv=True),
+    "resnet32_scratch": Config(0.1, 5e-4, 40, 8, decay_conv=True),
+    "resnet32_pretrained_lr0.01": Config(0.01, 5e-4, 40, 8, decay_conv=True),
+}
+ALL_CONFIGS = {**CONFIGS, **SUPPLEMENT}
 
 
 class UnstableFirstEpoch(RuntimeError):
@@ -60,7 +67,8 @@ def make_optimizer(model, config, lr):
         parameter_lr = lr
         if config.backbone_lr is not None and not name.startswith("fc."):
             parameter_lr = config.backbone_lr
-        decay = config.weight_decay if parameter.ndim == 2 else 0.0
+        decayed = parameter.ndim == 2 or (config.decay_conv and parameter.ndim == 4)
+        decay = config.weight_decay if decayed else 0.0
         groups.setdefault((parameter_lr, decay), []).append(parameter)
     return torch.optim.SGD(
         [{"params": parameters, "lr": rate, "weight_decay": decay}
@@ -116,7 +124,8 @@ def _fit(name, dataset, train_indices, val_indices, outputs, device, *,
         train_loss, train_acc = run_epoch(
             model, train_loader, criterion, device, optimizer=optimizer, limit=limit
         )
-        if name == "scratch" and epoch == 1 and (math.isnan(train_loss) or train_loss > 5):
+        if (name == "scratch" or name in SUPPLEMENT) and epoch == 1 and (
+                math.isnan(train_loss) or train_loss > 5):
             raise UnstableFirstEpoch(f"首轮训练损失 {train_loss:.4g}")
         model.eval()
         val_loss, val_acc = run_epoch(model, val_loader, criterion, device, limit=limit)
@@ -160,7 +169,7 @@ def is_memory_error(error):
 
 
 def train_config(name, dataset, train_indices, val_indices, outputs, device, *, quick, workers):
-    config = CONFIGS[name]
+    config = ALL_CONFIGS[name]
     lr, batch_size = config.lr, config.batch_size
     retries = []
     started = perf_counter()

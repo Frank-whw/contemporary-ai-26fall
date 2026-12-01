@@ -23,13 +23,25 @@ from src.data import (
 )
 from src.eval import evaluate_config
 from src.plot import plot_all
-from src.train import CONFIGS, QUICK_BATCHES, checkpoint_path, choose_device, train_config
+from src.robustness import CONDITIONS, evaluate_robustness
+from src.train import (
+    ALL_CONFIGS,
+    CONFIGS,
+    QUICK_BATCHES,
+    SUPPLEMENT,
+    checkpoint_path,
+    choose_device,
+    train_config,
+)
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUTPUTS = ROOT / "outputs"
 FIGURES = ROOT / "report" / "figures"
 SELECTION = "三个配置在测试前固定；各自取验证准确率最高的 checkpoint；三个测试结果都报告。"
+SUPPLEMENT_RULE = ("事后补充：resnet32_pretrained 与 resnet32_scratch 在看到三个主配置的测试结果后确定；"
+                   "resnet32_pretrained_lr0.01 依据 resnet32_pretrained 的验证曲线追加，当时前两组的测试结果已知。"
+                   "各组仍取验证准确率最高的 checkpoint，官方测试集各评一次，不替换主结果。")
 
 
 def read_summary(path, quick):
@@ -62,9 +74,23 @@ def read_summary(path, quick):
     }
 
 
-def train_all(outputs, summary, device, *, quick, workers):
-    configurations = summary["configurations"]
-    pending = [name for name in CONFIGS if name not in configurations]
+def section(summary, names):
+    if names is CONFIGS:
+        return summary["configurations"]
+    supplementary = summary.setdefault("supplementary", {
+        "selection_rule": SUPPLEMENT_RULE,
+        "input_size": 32,
+        "stem": "conv1 stride 1, maxpool removed",
+        "weight_decay_on": "trainable parameters with ndim == 2 or ndim == 4",
+        "configurations": {},
+    })
+    supplementary["selection_rule"] = SUPPLEMENT_RULE
+    return supplementary["configurations"]
+
+
+def train_all(outputs, summary, device, *, quick, workers, names=CONFIGS):
+    configurations = section(summary, names)
+    pending = [name for name in names if name not in configurations]
     if not pending:
         return
     dataset = cifar10(DATA, train=True)
@@ -77,9 +103,9 @@ def train_all(outputs, summary, device, *, quick, workers):
         write_summary(outputs / "summary.json", summary)
 
 
-def test_all(outputs, summary, device, *, quick, workers):
-    configurations = summary["configurations"]
-    for name in CONFIGS:
+def test_all(outputs, summary, device, *, quick, workers, names=CONFIGS):
+    configurations = section(summary, names)
+    for name in names:
         if name not in configurations or not (outputs / f"history_{name}.csv").is_file():
             raise ValueError(f"缺少已完成的训练配置 {name}。请先运行 train。")
         if (not (outputs / f"test_preds_{name}.csv").exists()
@@ -89,7 +115,7 @@ def test_all(outputs, summary, device, *, quick, workers):
     needs_data = any(
         not (outputs / f"test_preds_{name}.csv").exists()
         or not (outputs / f"wrong_examples_{name}.png").exists()
-        for name in CONFIGS
+        for name in names
     )
     dataset = cifar10(DATA, train=quick) if needs_data else None
     if quick:
@@ -99,14 +125,10 @@ def test_all(outputs, summary, device, *, quick, workers):
     else:
         summary["evaluation_split"] = "official CIFAR-10 test split"
 
-    for name in CONFIGS:
+    for name in names:
         config = configurations[name]
         batch_size = config["config"]["batch_size_used"]
-        if quick:
-            start = QUICK_BATCHES * CONFIGS[name].batch_size
-            indices = val_indices[start:start + QUICK_BATCHES * batch_size]
-        else:
-            indices = np.arange(10000)
+        indices = quick_indices(val_indices, name, batch_size) if quick else np.arange(10000)
         config["evaluation"] = evaluate_config(
             name, dataset, indices, outputs, device, batch_size=batch_size, workers=workers,
         )
@@ -115,10 +137,40 @@ def test_all(outputs, summary, device, *, quick, workers):
               f"{config['evaluation']['accuracy']:.2%}  n={len(indices)}", flush=True)
 
 
+def quick_indices(val_indices, name, batch_size):
+    start = QUICK_BATCHES * ALL_CONFIGS[name].batch_size
+    return val_indices[start:start + QUICK_BATCHES * batch_size]
+
+
+def robust_all(outputs, summary, device, *, quick, workers):
+    trained = {**summary["configurations"],
+               **summary.get("supplementary", {}).get("configurations", {})}
+    names = [name for name in ALL_CONFIGS
+             if name in trained and checkpoint_path(outputs, name).is_file()]
+    if not names:
+        raise ValueError("没有可评估的 checkpoint。请先运行 train。")
+    dataset = cifar10(DATA, train=quick)
+    if quick:
+        with np.load(OUTPUTS / "split_indices.npz", allow_pickle=False) as split:
+            indices = quick_indices(split["val"], "scratch", 128)
+    else:
+        indices = np.arange(10000)
+    rows = evaluate_robustness(names, dataset, indices, outputs, device,
+                               batch_size=128, workers=workers)
+    summary["robustness"] = {
+        "conditions": {name: None if corruption is None else vars(corruption)
+                       for name, corruption in CONDITIONS.items()},
+        "occlusion": "centered square set to 0 in 0-255 pixel space, before resize/normalize",
+        "accuracy": {f"{name}/{condition}": accuracy for name, condition, _, accuracy in rows},
+    }
+    write_summary(outputs / "summary.json", summary)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
-    modes.add_argument("stage", nargs="?", choices=("train", "test", "plot"))
+    modes.add_argument("stage", nargs="?",
+                       choices=("train", "test", "plot", "supplement", "robust"))
     modes.add_argument("--quick", action="store_true")
     modes.add_argument("--all", action="store_true")
     modes.add_argument("--plot", action="store_true")
@@ -149,7 +201,14 @@ def main():
                 train_all(outputs, summary, device, quick=args.quick, workers=args.workers)
             if pipeline or args.stage == "test":
                 test_all(outputs, summary, device, quick=args.quick, workers=args.workers)
-            if pipeline:
+            if args.quick or args.stage == "supplement":
+                train_all(outputs, summary, device, quick=args.quick, workers=args.workers,
+                          names=SUPPLEMENT)
+                test_all(outputs, summary, device, quick=args.quick, workers=args.workers,
+                         names=SUPPLEMENT)
+            if args.quick or args.stage == "robust":
+                robust_all(outputs, summary, device, quick=args.quick, workers=args.workers)
+            if pipeline or args.stage in ("supplement", "robust"):
                 plot_all(outputs, figures)
     except (FileNotFoundError, ValueError) as error:
         parser.exit(1, f"{error}\n")

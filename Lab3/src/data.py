@@ -10,6 +10,7 @@ from torchvision import transforms
 from torchvision.datasets import CIFAR10
 
 from .artifacts import atomic_path
+from .models import NATIVE_32
 
 SEED = 42
 CLASSES = ("飞机", "汽车", "鸟", "猫", "鹿", "狗", "蛙", "马", "船", "卡车")
@@ -52,14 +53,15 @@ def split_indices(targets, path):
     return train, val
 
 
-def image_transform(name, *, training):
-    steps = []
+def image_transform(name, *, training, corruption=None):
+    steps = [] if corruption is None else [corruption]
     if training:
         steps.extend([transforms.RandomCrop(32, padding=4), transforms.RandomHorizontalFlip()])
     if name == "scratch":
         mean, std = SCRATCH_MEAN, SCRATCH_STD
     else:
-        steps.append(transforms.Resize(224))
+        if name not in NATIVE_32:
+            steps.append(transforms.Resize(224))
         mean, std = IMAGENET_MEAN, IMAGENET_STD
     steps.extend([transforms.ToTensor(), transforms.Normalize(mean, std)])
     return transforms.Compose(steps)
@@ -80,10 +82,12 @@ class IndexedImages(Dataset):
         return self.transform(image), label, index
 
 
-def make_loader(dataset, indices, name, batch_size, device, *, training, workers):
+def make_loader(dataset, indices, name, batch_size, device, *, training, workers,
+                corruption=None):
     generator = torch.Generator().manual_seed(SEED)
+    transform = image_transform(name, training=training, corruption=corruption)
     return DataLoader(
-        IndexedImages(dataset, indices, image_transform(name, training=training)),
+        IndexedImages(dataset, indices, transform),
         batch_size=batch_size,
         shuffle=training,
         generator=generator,
