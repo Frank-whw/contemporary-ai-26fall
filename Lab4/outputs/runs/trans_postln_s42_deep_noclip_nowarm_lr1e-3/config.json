@@ -1,0 +1,23 @@
+{
+  "model": "trans_postln",
+  "seed": 42,
+  "epochs": 50,
+  "layers": 6,
+  "max_tokens": 4096,
+  "lr": 0.001,
+  "warmup": 0,
+  "dropout": 0.1,
+  "label_smoothing": 0.1,
+  "clip": Infinity,
+  "weight_decay": 0.01,
+  "tf_min": 1.0,
+  "tag": "deep_noclip_nowarm_lr1e-3",
+  "quick": false,
+  "force": false,
+  "run": "trans_postln_s42_deep_noclip_nowarm_lr1e-3",
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "params_total": 13115200,
+  "params_backbone": 11067200,
+  "gpu": "NVIDIA H200"
+}

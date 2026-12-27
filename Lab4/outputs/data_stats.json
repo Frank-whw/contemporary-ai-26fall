@@ -1,0 +1,56 @@
+{
+  "dataset": "bentrevett/multi30k",
+  "direction": "de->en",
+  "vocab_size": 8000,
+  "train": {
+    "pairs": 29000,
+    "de": {
+      "words_mean": 11.116655172413793,
+      "bpe_mean": 14.777758620689655,
+      "bpe_median": 14,
+      "bpe_max": 52,
+      "unk_rate": 0.0
+    },
+    "en": {
+      "words_mean": 11.897241379310344,
+      "bpe_mean": 14.288896551724138,
+      "bpe_median": 13,
+      "bpe_max": 48,
+      "unk_rate": 0.0
+    }
+  },
+  "validation": {
+    "pairs": 1014,
+    "de": {
+      "words_mean": 11.392504930966469,
+      "bpe_mean": 15.291913214990139,
+      "bpe_median": 14,
+      "bpe_max": 47,
+      "unk_rate": 0.0
+    },
+    "en": {
+      "words_mean": 11.999013806706115,
+      "bpe_mean": 14.466469428007889,
+      "bpe_median": 14,
+      "bpe_max": 43,
+      "unk_rate": 0.0
+    }
+  },
+  "test": {
+    "pairs": 1000,
+    "de": {
+      "words_mean": 10.905,
+      "bpe_mean": 14.3,
+      "bpe_median": 13,
+      "bpe_max": 39,
+      "unk_rate": 0.0
+    },
+    "en": {
+      "words_mean": 11.877,
+      "bpe_mean": 14.2,
+      "bpe_median": 13,
+      "bpe_max": 34,
+      "unk_rate": 0.0
+    }
+  }
+}

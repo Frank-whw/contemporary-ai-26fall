@@ -1,0 +1,23 @@
+{
+  "model": "rnn_attn",
+  "seed": 42,
+  "epochs": 100,
+  "layers": null,
+  "max_tokens": 4096,
+  "lr": 0.001,
+  "warmup": 400,
+  "dropout": 0.3,
+  "label_smoothing": 0.1,
+  "clip": 1.0,
+  "weight_decay": 0.01,
+  "tf_min": 1.0,
+  "tag": "",
+  "quick": false,
+  "force": false,
+  "run": "rnn_attn_s42",
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "params_total": 7584704,
+  "params_backbone": 5536704,
+  "gpu": "NVIDIA H200"
+}

@@ -1,0 +1,26 @@
+
+
+
+test_beam1_equals_greedy
+  ok
+test_bpe_fits_train_only
+  ok
+test_causal_gradient
+  ok
+test_causal_mask
+  ok
+test_metric_sanity
+  ok
+test_param_alignment
+  rnn_vanilla   total=7,572,336 backbone=5,524,336
+  rnn_attn      total=7,584,704 backbone=5,536,704
+  trans_postln  total=7,585,600 backbone=5,537,600
+  trans_modern  total=7,580,736 backbone=5,532,736
+  total spread = 0.1752%
+  backbone spread = 0.2401%
+  ok
+test_step_matches_forward
+  ok
+test_weight_tying
+  ok
+8 tests passed

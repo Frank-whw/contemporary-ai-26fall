@@ -1,0 +1,272 @@
+/mnt/shared-storage-gpfs2/hongwei-gpfs/env/hongwei-py312-cu130-sii-sglang-5.22/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 35189.09it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/32 [00:00<?, ?it/s]  6%|▋         | 2/32 [00:00<00:02, 12.61it/s] 12%|█▎        | 4/32 [00:00<00:02, 12.06it/s] 25%|██▌       | 8/32 [00:00<00:01, 19.66it/s] 38%|███▊      | 12/32 [00:00<00:00, 24.40it/s] 50%|█████     | 16/32 [00:00<00:00, 27.41it/s] 62%|██████▎   | 20/32 [00:00<00:00, 29.81it/s] 75%|███████▌  | 24/32 [00:00<00:00, 32.36it/s] 91%|█████████ | 29/32 [00:01<00:00, 35.88it/s]100%|██████████| 32/32 [00:01<00:00, 29.36it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]  6%|▋         | 1/16 [00:00<00:06,  2.25it/s] 94%|█████████▍| 15/16 [00:00<00:00, 35.16it/s]100%|██████████| 16/16 [00:00<00:00, 28.69it/s]
+done in 1.65 seconds, 606.09 sentences/sec
+  rnn_vanilla_s42 beam=1 alpha=0.0: bleu4=21.63 len_ratio=1.042 t=0.09s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 31276.11it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/32 [00:00<?, ?it/s]  9%|▉         | 3/32 [00:00<00:01, 25.10it/s] 22%|██▏       | 7/32 [00:00<00:00, 28.60it/s] 34%|███▍      | 11/32 [00:00<00:00, 30.63it/s] 47%|████▋     | 15/32 [00:00<00:00, 31.85it/s] 59%|█████▉    | 19/32 [00:00<00:00, 33.06it/s] 72%|███████▏  | 23/32 [00:00<00:00, 34.70it/s] 88%|████████▊ | 28/32 [00:00<00:00, 37.24it/s]100%|██████████| 32/32 [00:00<00:00, 34.73it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 166.07it/s]
+done in 1.02 seconds, 979.69 sentences/sec
+  rnn_vanilla_s42 beam=4 alpha=0.0: bleu4=22.80 len_ratio=1.019 t=0.15s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 34690.27it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/32 [00:00<?, ?it/s]  9%|▉         | 3/32 [00:00<00:01, 25.42it/s] 22%|██▏       | 7/32 [00:00<00:00, 28.65it/s] 34%|███▍      | 11/32 [00:00<00:00, 30.84it/s] 47%|████▋     | 15/32 [00:00<00:00, 31.66it/s] 59%|█████▉    | 19/32 [00:00<00:00, 33.21it/s] 72%|███████▏  | 23/32 [00:00<00:00, 34.89it/s] 88%|████████▊ | 28/32 [00:00<00:00, 37.65it/s]100%|██████████| 32/32 [00:00<00:00, 35.45it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 169.89it/s]
+done in 1.00 seconds, 999.49 sentences/sec
+  rnn_vanilla_s42 beam=4 alpha=0.6: bleu4=22.71 len_ratio=1.029 t=0.14s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 35696.20it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/32 [00:00<?, ?it/s]  9%|▉         | 3/32 [00:00<00:01, 25.48it/s] 22%|██▏       | 7/32 [00:00<00:00, 29.03it/s] 34%|███▍      | 11/32 [00:00<00:00, 30.97it/s] 47%|████▋     | 15/32 [00:00<00:00, 31.79it/s] 59%|█████▉    | 19/32 [00:00<00:00, 33.34it/s] 72%|███████▏  | 23/32 [00:00<00:00, 34.79it/s] 88%|████████▊ | 28/32 [00:00<00:00, 37.46it/s]100%|██████████| 32/32 [00:00<00:00, 35.43it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 168.87it/s]
+done in 1.00 seconds, 999.09 sentences/sec
+  rnn_vanilla_s42 beam=4 alpha=1.0: bleu4=22.62 len_ratio=1.041 t=0.15s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 30808.36it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/32 [00:00<?, ?it/s]  9%|▉         | 3/32 [00:00<00:01, 25.47it/s] 22%|██▏       | 7/32 [00:00<00:00, 29.25it/s] 34%|███▍      | 11/32 [00:00<00:00, 31.05it/s] 47%|████▋     | 15/32 [00:00<00:00, 32.58it/s] 59%|█████▉    | 19/32 [00:00<00:00, 33.69it/s] 72%|███████▏  | 23/32 [00:00<00:00, 35.28it/s] 88%|████████▊ | 28/32 [00:00<00:00, 37.99it/s]100%|██████████| 32/32 [00:00<00:00, 35.89it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 171.76it/s]
+done in 0.99 seconds, 1012.89 sentences/sec
+  rnn_vanilla_s42 beam=8 alpha=0.0: bleu4=23.41 len_ratio=1.006 t=0.25s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 28635.60it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/32 [00:00<?, ?it/s]  9%|▉         | 3/32 [00:00<00:01, 25.25it/s] 19%|█▉        | 6/32 [00:00<00:00, 27.75it/s] 31%|███▏      | 10/32 [00:00<00:00, 30.28it/s] 44%|████▍     | 14/32 [00:00<00:00, 32.13it/s] 56%|█████▋    | 18/32 [00:00<00:00, 32.96it/s] 69%|██████▉   | 22/32 [00:00<00:00, 33.01it/s] 84%|████████▍ | 27/32 [00:00<00:00, 35.93it/s]100%|██████████| 32/32 [00:00<00:00, 39.17it/s]100%|██████████| 32/32 [00:00<00:00, 34.83it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 169.73it/s]
+done in 1.02 seconds, 984.35 sentences/sec
+  rnn_vanilla_s42 beam=8 alpha=0.6: bleu4=23.04 len_ratio=1.021 t=0.25s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 27489.70it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/32 [00:00<?, ?it/s]  9%|▉         | 3/32 [00:00<00:01, 25.13it/s] 22%|██▏       | 7/32 [00:00<00:00, 28.83it/s] 34%|███▍      | 11/32 [00:00<00:00, 29.56it/s] 47%|████▋     | 15/32 [00:00<00:00, 31.09it/s] 59%|█████▉    | 19/32 [00:00<00:00, 32.34it/s] 72%|███████▏  | 23/32 [00:00<00:00, 34.16it/s] 88%|████████▊ | 28/32 [00:00<00:00, 37.08it/s]100%|██████████| 32/32 [00:00<00:00, 34.84it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s] 94%|█████████▍| 15/16 [00:00<00:00, 141.37it/s]100%|██████████| 16/16 [00:00<00:00, 144.02it/s]
+done in 1.03 seconds, 968.62 sentences/sec
+  rnn_vanilla_s42 beam=8 alpha=1.0: bleu4=22.89 len_ratio=1.039 t=0.25s
+rnn_vanilla_s42: bleu1=53.94 bleu2=38.31 bleu4=21.63 rougeL=0.5126 bertscore=0.7671
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 26818.33it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/31 [00:00<?, ?it/s] 10%|▉         | 3/31 [00:00<00:01, 25.24it/s] 19%|█▉        | 6/31 [00:00<00:00, 27.66it/s] 32%|███▏      | 10/31 [00:00<00:00, 30.28it/s] 45%|████▌     | 14/31 [00:00<00:00, 31.44it/s] 58%|█████▊    | 18/31 [00:00<00:00, 32.84it/s] 71%|███████   | 22/31 [00:00<00:00, 34.23it/s] 87%|████████▋ | 27/31 [00:00<00:00, 36.63it/s]100%|██████████| 31/31 [00:00<00:00, 34.80it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 161.37it/s]
+done in 0.99 seconds, 1007.23 sentences/sec
+  rnn_attn_s42 beam=1 alpha=0.0: bleu4=39.34 len_ratio=0.995 t=0.06s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 33407.71it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/31 [00:00<?, ?it/s] 10%|▉         | 3/31 [00:00<00:01, 25.25it/s] 23%|██▎       | 7/31 [00:00<00:00, 28.82it/s] 35%|███▌      | 11/31 [00:00<00:00, 30.85it/s] 48%|████▊     | 15/31 [00:00<00:00, 32.57it/s] 61%|██████▏   | 19/31 [00:00<00:00, 34.05it/s] 74%|███████▍  | 23/31 [00:00<00:00, 35.86it/s] 90%|█████████ | 28/31 [00:00<00:00, 37.93it/s]100%|██████████| 31/31 [00:00<00:00, 35.54it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 169.73it/s]
+done in 0.97 seconds, 1031.47 sentences/sec
+  rnn_attn_s42 beam=4 alpha=0.0: bleu4=39.71 len_ratio=0.980 t=0.22s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 29502.55it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/31 [00:00<?, ?it/s] 10%|▉         | 3/31 [00:00<00:01, 23.15it/s] 23%|██▎       | 7/31 [00:00<00:00, 27.67it/s] 35%|███▌      | 11/31 [00:00<00:00, 29.90it/s] 48%|████▊     | 15/31 [00:00<00:00, 31.86it/s] 61%|██████▏   | 19/31 [00:00<00:00, 33.47it/s] 74%|███████▍  | 23/31 [00:00<00:00, 35.02it/s] 90%|█████████ | 28/31 [00:00<00:00, 37.51it/s]100%|██████████| 31/31 [00:00<00:00, 34.82it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 169.23it/s]
+done in 0.99 seconds, 1012.21 sentences/sec
+  rnn_attn_s42 beam=4 alpha=0.6: bleu4=39.72 len_ratio=0.988 t=0.21s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 33513.66it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/31 [00:00<?, ?it/s] 10%|▉         | 3/31 [00:00<00:01, 25.18it/s] 23%|██▎       | 7/31 [00:00<00:00, 28.37it/s] 35%|███▌      | 11/31 [00:00<00:00, 30.66it/s] 48%|████▊     | 15/31 [00:00<00:00, 31.88it/s] 61%|██████▏   | 19/31 [00:00<00:00, 33.91it/s] 74%|███████▍  | 23/31 [00:00<00:00, 34.94it/s] 90%|█████████ | 28/31 [00:00<00:00, 37.41it/s]100%|██████████| 31/31 [00:00<00:00, 35.11it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 170.65it/s]
+done in 0.98 seconds, 1020.93 sentences/sec
+  rnn_attn_s42 beam=4 alpha=1.0: bleu4=39.77 len_ratio=0.995 t=0.21s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 26671.97it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/31 [00:00<?, ?it/s] 10%|▉         | 3/31 [00:00<00:01, 24.84it/s] 23%|██▎       | 7/31 [00:00<00:00, 28.60it/s] 35%|███▌      | 11/31 [00:00<00:00, 30.72it/s] 48%|████▊     | 15/31 [00:00<00:00, 32.44it/s] 61%|██████▏   | 19/31 [00:00<00:00, 33.97it/s] 74%|███████▍  | 23/31 [00:00<00:00, 35.00it/s] 90%|█████████ | 28/31 [00:00<00:00, 37.60it/s]100%|██████████| 31/31 [00:00<00:00, 35.23it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 167.05it/s]
+done in 0.98 seconds, 1021.60 sentences/sec
+  rnn_attn_s42 beam=8 alpha=0.0: bleu4=39.63 len_ratio=0.972 t=0.33s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 32288.84it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/31 [00:00<?, ?it/s] 10%|▉         | 3/31 [00:00<00:01, 25.45it/s] 23%|██▎       | 7/31 [00:00<00:00, 28.66it/s] 35%|███▌      | 11/31 [00:00<00:00, 30.70it/s] 48%|████▊     | 15/31 [00:00<00:00, 32.42it/s] 61%|██████▏   | 19/31 [00:00<00:00, 33.93it/s] 74%|███████▍  | 23/31 [00:00<00:00, 35.63it/s] 90%|█████████ | 28/31 [00:00<00:00, 37.86it/s]100%|██████████| 31/31 [00:00<00:00, 35.47it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 169.50it/s]
+done in 0.97 seconds, 1029.57 sentences/sec
+  rnn_attn_s42 beam=8 alpha=0.6: bleu4=39.81 len_ratio=0.983 t=0.33s
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 31873.36it/s]
+[transformers] [1mDebertaModel LOAD REPORT[0m from: microsoft/deberta-large-mnli
+Key                 | Status     |  | 
+--------------------+------------+--+-
+config              | UNEXPECTED |  | 
+classifier.weight   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+classifier.bias     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+calculating scores...
+computing bert embedding.
+  0%|          | 0/31 [00:00<?, ?it/s] 10%|▉         | 3/31 [00:00<00:01, 25.21it/s] 23%|██▎       | 7/31 [00:00<00:00, 28.50it/s] 35%|███▌      | 11/31 [00:00<00:00, 30.44it/s] 48%|████▊     | 15/31 [00:00<00:00, 31.94it/s] 61%|██████▏   | 19/31 [00:00<00:00, 33.79it/s] 74%|███████▍  | 23/31 [00:00<00:00, 34.87it/s] 90%|█████████ | 28/31 [00:00<00:00, 37.24it/s]100%|██████████| 31/31 [00:00<00:00, 35.01it/s]
+computing greedy matching.
+  0%|          | 0/16 [00:00<?, ?it/s]100%|██████████| 16/16 [00:00<00:00, 166.82it/s]
+done in 0.98 seconds, 1015.69 sentences/sec
+  rnn_attn_s42 beam=8 alpha=1.0: bleu4=39.91 len_ratio=0.991 t=0.34s
+rnn_attn_s42: bleu1=69.94 bleu2=57.08 bleu4=39.34 rougeL=0.6731 bertscore=0.8492
+skip trans_postln_s42: evaluated
+skip trans_modern_s42: evaluated

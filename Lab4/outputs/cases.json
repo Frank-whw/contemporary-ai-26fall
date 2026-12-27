@@ -1,0 +1,165 @@
+{
+  "m1_long_fail": [
+    {
+      "idx": 111,
+      "src": "Ein Mädchen sitzt mit einem kleineren Jungen auf einem dekorierten Fahrrad während ein weiteres Mädchen ein Foto macht.",
+      "ref": "A girl sits on a decorated bike with a younger boy while another girl takes a picture.",
+      "rnn_vanilla": "A girl sits with a young boy in a large crowd of a photo of a young child.",
+      "rnn_attn": "A girl sits on a decorated bike with a smaller boy on a decorated bike while another girl takes a picture.",
+      "trans_postln": "A girl sits with a small boy decorated on a decorated decorated decorated while another girl takes a picture.",
+      "trans_modern": "A girl sits on a decorated bike with a smaller boy takes a picture while another girl takes a picture.",
+      "bleu4": {
+        "rnn_vanilla": 10.9758,
+        "rnn_attn": 63.5087,
+        "trans_postln": 45.3724,
+        "trans_modern": 66.776
+      }
+    },
+    {
+      "idx": 526,
+      "src": "Eine Lehrerin in Weiß und ein kleines Mädchen in einem gelben Kleid spielen mit Bauklötzen.",
+      "ref": "A teacher in white and a little girl wearing a yellow dress playing with building block.",
+      "rnn_vanilla": "A female player dressed as a girl and a girl in red and red clothing are holding flags.",
+      "rnn_attn": "A teacher in white and a little girl in a yellow dress play with construction blocks.",
+      "trans_postln": "A teacher dressed in white and a little girl in a yellow dress are playing with constructiondddles.",
+      "trans_modern": "A teacher in white and a little girl in a yellow dress playing with construction.",
+      "bleu4": {
+        "rnn_vanilla": 5.538,
+        "rnn_attn": 51.7448,
+        "trans_postln": 40.0527,
+        "trans_modern": 64.4913
+      }
+    },
+    {
+      "idx": 751,
+      "src": "Drei Männer in rot und weiß gestreiften Shirts, weißen Hosen und mit schwarzen Hüten halten Flaggen.",
+      "ref": "Three men in red and white striped shirts, white pants, and black hats hold flags.",
+      "rnn_vanilla": "Three men, playing with red shirts and white shirts and black shirts and orange hats.",
+      "rnn_attn": "Three men in red and white striped shirts, white pants, and black hats holding flags.",
+      "trans_postln": "Three men in red and white striped shirts, white pants, and black pants with black hats.",
+      "trans_modern": "Three men in red and white striped shirts, white and white pants holding flags.",
+      "bleu4": {
+        "rnn_vanilla": 8.6918,
+        "rnn_attn": 85.7893,
+        "trans_postln": 75.0856,
+        "trans_modern": 58.8261
+      }
+    },
+    {
+      "idx": 789,
+      "src": "Fünf Personen, angeführt von einer Frau in einem pinken Hemd und braunen Rock, gehen eine Treppe hoch.",
+      "ref": "Five people walking up a set of stairs led by a woman in a pink shirt and brown skirt.",
+      "rnn_vanilla": "Five people, one of a woman wearing a blue and black shirt, walking down a staircase.",
+      "rnn_attn": "Five people walking from a woman in a pink shirt and brown skirt walking up a staircase.",
+      "trans_postln": "Five people, one is performing a woman in a pink shirt and brown skirt, walking up some stairs.",
+      "trans_modern": "Five people, one woman in a pink shirt and brown skirt, walking up a staircase.",
+      "bleu4": {
+        "rnn_vanilla": 6.9956,
+        "rnn_attn": 53.9732,
+        "trans_postln": 45.7632,
+        "trans_modern": 45.479
+      }
+    },
+    {
+      "idx": 915,
+      "src": "Ein afroamerikanischer Junge in blauen Shorts, einem schwarz-roten Shirt und weißen Turnschuhen spielt Tennis.",
+      "ref": "An African-American boy wearing blue shorts, a black and red shirt, and white sneakers, is playing tennis.",
+      "rnn_vanilla": "A young African boy in blue and white shorts and black shorts with a red tennis racket on stage.",
+      "rnn_attn": "An African American boy in blue shorts, a black and red shirt and white sneakers, is playing tennis.",
+      "trans_postln": "An African American boy in blue shorts, a black and red shirt, and white sneakers, playing tennis.",
+      "trans_modern": "An African American boy in blue shorts, a black and red shirt, playing tennis.",
+      "bleu4": {
+        "rnn_vanilla": 5.5781,
+        "rnn_attn": 67.7371,
+        "trans_postln": 67.7371,
+        "trans_modern": 46.2869
+      }
+    }
+  ],
+  "low_bleu_high_bert": [
+    {
+      "idx": 36,
+      "src": "Eine schöne Frau spielt auf einer Harfe.",
+      "ref": "A pretty woman plays a harpsichord.",
+      "hyp": "A beautiful woman is playing a harp.",
+      "bleu4": 7.8098,
+      "bertscore": 0.9018
+    },
+    {
+      "idx": 40,
+      "src": "Ein Mädchen in einer Rettungsweste treibt im Wasser.",
+      "ref": "A girl wearing a life vest floats in water.",
+      "hyp": "A girl in a life jacket is floating in the water.",
+      "bleu4": 12.1921,
+      "bertscore": 0.9186
+    },
+    {
+      "idx": 851,
+      "src": "Zwei Männer aus gegnerischen Mannschaften spielen Fußball auf einem Fußballplatz.",
+      "ref": "Two men on opposing teams are playing soccer in a field.",
+      "hyp": "Two men from opposite teams playing soccer on a soccer field.",
+      "bleu4": 12.9827,
+      "bertscore": 0.9102
+    },
+    {
+      "idx": 908,
+      "src": "Menschen gehen durch einen Torbogen in einer alt aussehenden Stadt.",
+      "ref": "People walk through an arch in an old-looking city.",
+      "hyp": "People walking through an archway in an old looking city.",
+      "bleu4": 13.4928,
+      "bertscore": 0.9346
+    }
+  ],
+  "beam_fixes_greedy": [
+    {
+      "model": "rnn_vanilla",
+      "idx": 262,
+      "src": "Eine Frau mit einer Mütze klettert auf einer Klippe nahe eines großen Gewässers.",
+      "ref": "Woman with a hat on climbing a cliff near a large body of water.",
+      "greedy": "A woman with a hat is climbing a rock wall with a body of water.",
+      "beam4": "A woman with a hat is climbing a rock near a large body of water.",
+      "bleu4_greedy": 25.3365,
+      "bleu4_beam": 49.3558
+    },
+    {
+      "model": "rnn_vanilla",
+      "idx": 317,
+      "src": "Ein Paar sitzt auf weißen Gartenstühlen und lächelt in die Kamera.",
+      "ref": "A couple sitting in white lawn chairs are smiling at the camera.",
+      "greedy": "A couple sits in the grass with beer sitting in the back.",
+      "beam4": "A couple sits in the middle of chairs and smiling at the camera.",
+      "bleu4_greedy": 9.6693,
+      "bleu4_beam": 32.5596
+    },
+    {
+      "model": "rnn_attn",
+      "idx": 22,
+      "src": "Eine Frau macht einen Salto auf einem Trampolin am Strand.",
+      "ref": "A woman does a somersault on a trampoline on the beach.",
+      "greedy": "A woman does a flip on a trampoline on a trampoline.",
+      "beam4": "A woman does a flip on a trampoline on the beach.",
+      "bleu4_greedy": 43.6684,
+      "bleu4_beam": 73.4889
+    },
+    {
+      "model": "trans_modern",
+      "idx": 439,
+      "src": "Zwei Personen küssen sich auf einem Gehsteig vor eine Limousine während Leute vorbeigehen.",
+      "ref": "Two people are kissing on a sidewalk in front of a limo while people walk by.",
+      "greedy": "Two people kiss in front of a limo in front of a limo while people walk by.",
+      "beam4": "Two people kiss on a sidewalk in front of a limo while people walk by.",
+      "bleu4_greedy": 56.1112,
+      "bleu4_beam": 78.6399
+    },
+    {
+      "model": "trans_modern",
+      "idx": 661,
+      "src": "Zwei Männer unterhalten sich vor einem Souvenirgeschäft in Rom.",
+      "ref": "Two men are having a conversation in front of a souvenir shop in Rome.",
+      "greedy": "Two men talk in front of a soft store.",
+      "beam4": "Two men having a conversation in front of a soft store.",
+      "bleu4_greedy": 19.6921,
+      "bleu4_beam": 45.6304
+    }
+  ]
+}

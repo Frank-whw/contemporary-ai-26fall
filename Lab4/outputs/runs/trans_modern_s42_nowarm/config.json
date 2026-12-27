@@ -1,0 +1,22 @@
+{
+  "model": "trans_modern",
+  "seed": 42,
+  "epochs": 50,
+  "max_tokens": 4096,
+  "lr": 0.0005,
+  "warmup": 0,
+  "dropout": 0.1,
+  "label_smoothing": 0.1,
+  "clip": 1.0,
+  "weight_decay": 0.01,
+  "tf_min": 1.0,
+  "tag": "nowarm",
+  "quick": false,
+  "force": false,
+  "run": "trans_modern_s42_nowarm",
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "params_total": 7580736,
+  "params_backbone": 5532736,
+  "gpu": "NVIDIA H200"
+}
