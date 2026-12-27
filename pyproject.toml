@@ -5,9 +5,14 @@ description = "uv env for Contemporary Artificial Intelligence(all in one)"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "bert-score>=0.3.13",
+    "datasets>=5.2.0",
     "matplotlib>=3.11.2",
     "pandas>=3.0.5",
+    "rouge-score>=0.1.2",
+    "sacrebleu>=2.6.0",
     "scikit-learn>=1.9.1",
+    "tokenizers>=0.23.3",
     "torch>=2.15.0",
     "torchvision>=0.29.2",
 ]
