@@ -1,0 +1,14 @@
+# H200 实测版本（Linux, Python 3.12, CUDA 13.0, FP32）：
+# torch==2.14.1+cu130  transformers==5.19.0  tokenizers==0.23.2  datasets==5.1.0
+# huggingface_hub==1.33.0  sacrebleu==2.6.0  rouge-score==0.1.2  bert-score==0.3.13
+# numpy==2.3.5  matplotlib==3.11.2
+torch>=2.2
+transformers>=4.40
+tokenizers>=0.19
+datasets>=2.19
+huggingface_hub>=0.26
+sacrebleu>=2.4
+rouge-score>=0.1.2
+bert-score>=0.3.13
+numpy>=1.26
+matplotlib>=3.8
