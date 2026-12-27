@@ -1,0 +1,70 @@
+{
+  "device": "cuda",
+  "tokens_per_batch": 16384,
+  "rows": [
+    {
+      "model": "rnn_vanilla",
+      "length": 16,
+      "batch": 1024,
+      "step_seconds": 0.022915775299072266,
+      "tgt_tokens_per_s": 714965.991164318,
+      "peak_mem_mib": 2959.4560546875
+    },
+    {
+      "model": "rnn_attn",
+      "length": 16,
+      "batch": 1024,
+      "step_seconds": 0.02403033638000488,
+      "tgt_tokens_per_s": 681804.8545351521,
+      "peak_mem_mib": 3171.42041015625
+    },
+    {
+      "model": "trans_postln",
+      "length": 16,
+      "batch": 1024,
+      "step_seconds": 0.02713987159729004,
+      "tgt_tokens_per_s": 603687.4544990836,
+      "peak_mem_mib": 4262.53857421875
+    },
+    {
+      "model": "trans_modern",
+      "length": 16,
+      "batch": 1024,
+      "step_seconds": 0.03146665573120117,
+      "tgt_tokens_per_s": 520678.1470505692,
+      "peak_mem_mib": 4795.04541015625
+    },
+    {
+      "model": "rnn_vanilla",
+      "length": 32,
+      "batch": 512,
+      "step_seconds": 0.026157024383544922,
+      "tgt_tokens_per_s": 626370.9418838552,
+      "peak_mem_mib": 2947.91796875
+    },
+    {
+      "model": "rnn_attn",
+      "length": 32,
+      "batch": 512,
+      "step_seconds": 0.02829046440124512,
+      "tgt_tokens_per_s": 579135.0671245577,
+      "peak_mem_mib": 3289.17138671875
+    },
+    {
+      "model": "trans_postln",
+      "length": 32,
+      "batch": 512,
+      "step_seconds": 0.02717852783203125,
+      "tgt_tokens_per_s": 602828.8250657432,
+      "peak_mem_mib": 4345.32763671875
+    },
+    {
+      "model": "trans_modern",
+      "length": 32,
+      "batch": 512,
+      "step_seconds": 0.03150137519836426,
+      "tgt_tokens_per_s": 520104.2778872319,
+      "peak_mem_mib": 4881.20947265625
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "run": "trans_modern_s42",
+  "model": "trans_modern",
+  "seed": 42,
+  "tag": "",
+  "best_epoch": 1,
+  "greedy": {
+    "bleu1": 0.0,
+    "bleu2": 0.0,
+    "bleu4": 0.0,
+    "sys_len": 0,
+    "ref_len": 824,
+    "len_ratio": 0.0,
+    "rougeL": 0.0,
+    "bertscore_f1": 0.0,
+    "decode_seconds": 0.16733586974442005
+  },
+  "buckets": [
+    {
+      "bucket": "<=10",
+      "n": 18,
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 0,
+      "ref_len": 145,
+      "len_ratio": 0.0,
+      "bertscore_f1": 0.0
+    },
+    {
+      "bucket": "11-14",
+      "n": 16,
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 0,
+      "ref_len": 189,
+      "len_ratio": 0.0,
+      "bertscore_f1": 0.0
+    },
+    {
+      "bucket": "15-18",
+      "n": 17,
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 0,
+      "ref_len": 237,
+      "len_ratio": 0.0,
+      "bertscore_f1": 0.0
+    },
+    {
+      "bucket": ">=19",
+      "n": 13,
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 0,
+      "ref_len": 253,
+      "len_ratio": 0.0,
+      "bertscore_f1": 0.0
+    }
+  ],
+  "grid": [
+    {
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 0,
+      "ref_len": 824,
+      "len_ratio": 0.0,
+      "rougeL": 0.0,
+      "bertscore_f1": 0.0,
+      "decode_seconds": 0.16733586974442005,
+      "beam": 1,
+      "alpha": 0.0,
+      "mean_hyp_words": 0.0
+    },
+    {
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 252,
+      "ref_len": 824,
+      "len_ratio": 0.3058252427184466,
+      "rougeL": 0.0,
+      "bertscore_f1": 0.17122682929039001,
+      "decode_seconds": 0.26969192922115326,
+      "beam": 4,
+      "alpha": 0.0,
+      "mean_hyp_words": 3.9375
+    },
+    {
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 252,
+      "ref_len": 824,
+      "len_ratio": 0.3058252427184466,
+      "rougeL": 0.0,
+      "bertscore_f1": 0.17122682929039001,
+      "decode_seconds": 0.2686025947332382,
+      "beam": 4,
+      "alpha": 0.6,
+      "mean_hyp_words": 3.9375
+    }
+  ]
+}

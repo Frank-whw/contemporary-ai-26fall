@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model": "trans_postln",
+    "seed": 42,
+    "epochs": 2,
+    "max_tokens": 4096,
+    "lr": 0.0005,
+    "warmup": 400,
+    "dropout": 0.1,
+    "label_smoothing": 0.1,
+    "clip": 1.0,
+    "weight_decay": 0.01,
+    "tf_min": 1.0,
+    "tag": "",
+    "quick": true,
+    "force": true,
+    "run": "trans_postln_s42",
+    "device": "cuda",
+    "torch": "2.14.1+cu130",
+    "params_total": 7585600,
+    "params_backbone": 5537600,
+    "gpu": "NVIDIA H200"
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "step": 4,
+      "lr": 5e-06,
+      "tf_ratio": 1.0,
+      "train_loss": 8.992485656266117,
+      "val_loss": 8.990601834100204,
+      "val_ppl": 8027.28653665424,
+      "val_bleu4": 0.0,
+      "val_len_ratio": 0.0,
+      "epoch_seconds": 0.47450883872807026,
+      "wall_seconds": 0.47450883872807026,
+      "tgt_tokens_per_s": 16345.322503981384,
+      "all_tokens_per_s": 33891.887120813386,
+      "clip_ratio": 0.0,
+      "peak_mem_mib": 1120.99951171875
+    },
+    {
+      "epoch": 2,
+      "step": 8,
+      "lr": 1e-05,
+      "tf_ratio": 1.0,
+      "train_loss": 8.987130930892212,
+      "val_loss": 8.982369951431492,
+      "val_ppl": 7961.478091057038,
+      "val_bleu4": 0.0,
+      "val_len_ratio": 0.0,
+      "epoch_seconds": 0.07366351783275604,
+      "wall_seconds": 0.5481723565608263,
+      "tgt_tokens_per_s": 105289.56840764846,
+      "all_tokens_per_s": 218317.0241273598,
+      "clip_ratio": 0.0,
+      "peak_mem_mib": 1130.98046875
+    }
+  ],
+  "summary": {
+    "best_epoch": 1,
+    "best_val_bleu4": 0.0,
+    "mean_epoch_seconds": 0.27408617828041315,
+    "mean_tgt_tokens_per_s": 60817.44545581492,
+    "max_peak_mem_mib": 1130.98046875
+  },
+  "done": true
+}

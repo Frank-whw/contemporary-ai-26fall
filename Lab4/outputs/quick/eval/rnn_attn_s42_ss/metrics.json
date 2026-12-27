@@ -1,0 +1,64 @@
+{
+  "run": "rnn_attn_s42_ss",
+  "model": "rnn_attn",
+  "seed": 42,
+  "tag": "ss",
+  "best_epoch": 1,
+  "greedy": {
+    "bleu1": 0.0,
+    "bleu2": 0.0,
+    "bleu4": 0.0,
+    "sys_len": 741,
+    "ref_len": 824,
+    "len_ratio": 0.8992718446601942,
+    "rougeL": 0.0,
+    "bertscore_f1": 0.17739731073379517,
+    "decode_seconds": 0.25354088097810745
+  },
+  "buckets": [
+    {
+      "bucket": "<=10",
+      "n": 18,
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 477,
+      "ref_len": 145,
+      "len_ratio": 3.2896551724137932,
+      "bertscore_f1": 0.19450598748193848
+    },
+    {
+      "bucket": "11-14",
+      "n": 16,
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 180,
+      "ref_len": 189,
+      "len_ratio": 0.9523809523809523,
+      "bertscore_f1": 0.171811880543828
+    },
+    {
+      "bucket": "15-18",
+      "n": 17,
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 71,
+      "ref_len": 237,
+      "len_ratio": 0.29957805907172996,
+      "bertscore_f1": 0.16641627953333013
+    },
+    {
+      "bucket": ">=19",
+      "n": 13,
+      "bleu1": 0.0,
+      "bleu2": 0.0,
+      "bleu4": 0.0,
+      "sys_len": 13,
+      "ref_len": 253,
+      "len_ratio": 0.05138339920948617,
+      "bertscore_f1": 0.17494254387342012
+    }
+  ]
+}
